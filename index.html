@@ -2,6 +2,16 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<!-- Microsoft Clarity (mapa de calor e gravações), projeto zltyhwjcss. Começa sem cookies e muda com a escolha salva no aviso (LGPD) -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zltyhwjcss");
+    (function(){var c=null;try{c=localStorage.getItem('cookies_alliance')}catch(e){}
+      var v=c==='sim'?'granted':'denied';clarity('consentv2',{ad_Storage:v,analytics_Storage:v});})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alliance Canoas · Jiu Jitsu</title>
 <meta name="description" content="Alliance Canoas, afiliada oficial da maior e mais vitoriosa equipe de Jiu Jitsu do mundo. Agende sua aula experimental gratuita.">
@@ -570,6 +580,17 @@ footer{background:var(--paper-2);border-top:1px solid var(--hair);padding:clamp(
 .burger.x span:nth-child(2){opacity:0}
 .burger.x span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+/* aviso de cookies */
+.cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:520px;background:var(--paper-2);color:var(--ink);border:1px solid var(--hair);border-top:3px solid var(--sage);border-radius:14px;box-shadow:0 14px 40px rgba(21,46,57,.18);padding:18px 20px;display:flex;flex-direction:column;gap:14px;font-family:'Archivo',-apple-system,sans-serif}
+.cookies[hidden]{display:none}
+.cookies p{font-size:.9rem;line-height:1.5;color:var(--ink-soft);margin:0;font-weight:400}
+.cookies .acoes{display:flex;gap:10px;flex-wrap:wrap}
+.cookies button{font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:12px 20px;min-height:44px;cursor:pointer;border-radius:999px;border:1.5px solid var(--forest);background:var(--forest);color:var(--paper)}
+.cookies button.nao{background:transparent;color:var(--forest)}
+.cookies button:focus-visible{outline:2px solid var(--sage-deep);outline-offset:2px}
+.foot-legal{display:inline-flex;gap:8px;align-items:center;margin-left:10px}
+.foot-legal button,.foot-legal a{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:700px){.cookies{left:24px;bottom:24px;right:auto}}
 </style>
 </head>
 <body>
@@ -994,7 +1015,7 @@ footer{background:var(--paper-2);border-top:1px solid var(--hair);padding:clamp(
       <div class="foot-col"><h5>Turmas</h5><a href="#metodo">Infantil</a><a href="#metodo">Adulto</a><a href="#metodo">No Gi</a><a href="#metodo">Competição</a></div>
     </div>
     <div class="foot-bottom">
-      <p>© 2026 Alliance Canoas · Afiliada Alliance Jiu Jitsu. Todos os direitos reservados.</p>
+      <p>© 2026 Alliance Canoas · Afiliada Alliance Jiu Jitsu. Todos os direitos reservados.<span class="foot-legal"><button type="button" data-cookies>Cookies</button>·<a href="/privacidade" rel="nofollow">Privacidade</a></span></p>
       <div class="socials">
         <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
         <a data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12a9 9 0 01-13.5 7.8L3 21l1.2-4.5A9 9 0 1121 12z"/><path d="M8.5 9c0 4 2.5 6.5 6.5 6.5l-1.5-2-2 .8-2.3-2.3.8-2z"/></svg></a>
@@ -1099,6 +1120,26 @@ document.querySelectorAll('[data-wa-private]').forEach(a=>a.setAttribute('href',
     setTimeout(()=>{photo.style.backgroundImage=`url(${url})`;photo.style.opacity='1';},180);
     swatches.forEach(b=>b.setAttribute('aria-pressed', b===btn?'true':'false'));
   }));
+})();
+</script>
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Este site usa cookies do Microsoft Clarity para contar visitas e ver como o site é usado. Nada disso identifica você pelo nome. Você pode aceitar ou recusar, e mudar depois no link Cookies, no fim da página.</p>
+  <div class="acoes"><button type="button" class="sim">Aceitar</button><button type="button" class="nao">Recusar</button></div>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('cookies');if(!box)return;
+  var c=null;try{c=localStorage.getItem('cookies_alliance')}catch(e){}
+  if(c!=='sim'&&c!=='nao')box.hidden=false;
+  function escolhe(sim){
+    try{localStorage.setItem('cookies_alliance',sim?'sim':'nao')}catch(e){}
+    var v=sim?'granted':'denied';
+    if(window.clarity)clarity('consentv2',{ad_Storage:v,analytics_Storage:v});
+    box.hidden=true;
+  }
+  box.querySelector('.sim').addEventListener('click',function(){escolhe(true)});
+  box.querySelector('.nao').addEventListener('click',function(){escolhe(false)});
+  document.querySelectorAll('[data-cookies]').forEach(function(b){b.addEventListener('click',function(){box.hidden=false;box.querySelector('.sim').focus()})});
 })();
 </script>
 </body>
