@@ -354,6 +354,13 @@ section{position:relative;padding:clamp(90px,13vw,180px) 0}
 .slot.kids{gap:10px;border-color:rgba(21,46,57,.22);background:linear-gradient(180deg,var(--paper-2),var(--paper-3))}
 .slot.kids:hover{border-color:var(--forest);background:rgba(21,46,57,.07)}
 .slot .tag{font-family:'Archivo';font-weight:700;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:var(--forest);padding:4px 8px;border-radius:6px;line-height:1}
+.hor-block+.hor-block{margin-top:34px}
+.hor-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 6px 14px}
+.hor-title h3{font-family:'Archivo';font-weight:700;text-transform:uppercase;font-size:1rem;letter-spacing:.1em;color:var(--ink)}
+.hor-title span{font-size:.8rem;color:var(--muted);font-weight:300}
+.slot.lvl{gap:10px}
+.slot.lvl .tag{background:transparent;color:var(--muted);border:1px solid var(--hair)}
+.slot-note{font-size:.8rem;color:var(--muted);font-weight:300;margin-left:6px}
 .hor-foot{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;margin-top:24px;padding:22px 26px;border-radius:20px;background:var(--paper-2);border:1px solid var(--hair)}
 .hor-foot .open{display:flex;gap:30px;flex-wrap:wrap}
 .hor-foot .open div{font-size:.86rem;color:var(--muted);font-weight:300}
@@ -891,41 +898,45 @@ footer{background:var(--paper-2);border-top:1px solid var(--hair);padding:clamp(
       <h2>Nossos <b>horários</b></h2>
       <p>Turmas distribuídas ao longo do dia para caber na sua rotina.</p>
     </div>
-    <div class="hor-table rv">
+    <div class="hor-block rv">
+      <div class="hor-title"><h3>Adulto</h3><span>Do iniciante ao avançado</span></div>
+      <div class="hor-table">
       <div class="hor-core">
         <div class="hor-row">
           <div class="day">Seg</div>
           <div class="slots">
+            <span class="slot"><span class="t">06:00</span></span>
             <span class="slot"><span class="t">12:00</span></span>
-            <span class="slot kids"><span class="t">18:15</span><span class="tag">Kids</span></span>
-            <span class="slot"><span class="t">19:15</span></span>
+            <span class="slot lvl"><span class="t">19:15</span><span class="tag">Iniciante</span></span>
+            <span class="slot lvl"><span class="t">19:15</span><span class="tag">Avançado</span></span>
             <span class="slot"><span class="t">20:15</span></span>
           </div>
         </div>
         <div class="hor-row">
           <div class="day">Ter</div>
           <div class="slots">
+            <span class="slot"><span class="t">07:00</span></span>
             <span class="slot"><span class="t">12:00</span></span>
             <span class="slot"><span class="t">18:00</span></span>
-            <span class="slot kids"><span class="t">18:15</span><span class="tag">Baby</span></span>
             <span class="slot"><span class="t">19:00</span></span>
           </div>
         </div>
         <div class="hor-row">
           <div class="day">Qua</div>
           <div class="slots">
+            <span class="slot"><span class="t">06:00</span></span>
             <span class="slot"><span class="t">12:00</span></span>
-            <span class="slot kids"><span class="t">18:15</span><span class="tag">Kids</span></span>
-            <span class="slot"><span class="t">19:15</span></span>
+            <span class="slot lvl"><span class="t">19:15</span><span class="tag">Iniciante</span></span>
+            <span class="slot lvl"><span class="t">19:15</span><span class="tag">Avançado</span></span>
             <span class="slot"><span class="t">20:15</span></span>
           </div>
         </div>
         <div class="hor-row">
           <div class="day">Qui</div>
           <div class="slots">
+            <span class="slot"><span class="t">07:00</span></span>
             <span class="slot"><span class="t">12:00</span></span>
             <span class="slot"><span class="t">18:00</span></span>
-            <span class="slot kids"><span class="t">18:15</span><span class="tag">Baby</span></span>
             <span class="slot"><span class="t">19:00</span></span>
           </div>
         </div>
@@ -937,11 +948,42 @@ footer{background:var(--paper-2);border-top:1px solid var(--hair);padding:clamp(
           </div>
         </div>
       </div>
+      </div>
     </div>
-    <div class="hor-legend rv">
-      <span><i style="background:var(--sage)"></i> Turmas adulto</span>
-      <span><i style="background:var(--forest)"></i> Kids, a partir de 4 anos: segunda e quarta, 18:15</span>
-      <span><i style="background:var(--forest)"></i> Baby, dos 2 aos 4 anos: terça e quinta, 18:15</span>
+    <div class="hor-block rv">
+      <div class="hor-title"><h3>Kids</h3><span>A partir de 2 anos</span></div>
+      <div class="hor-table">
+      <div class="hor-core">
+        <div class="hor-row">
+          <div class="day">Seg</div>
+          <div class="slots">
+            <span class="slot kids"><span class="t">18:15</span><span class="tag">Kids</span></span>
+            <span class="slot-note">A partir de 4 anos</span>
+          </div>
+        </div>
+        <div class="hor-row">
+          <div class="day">Ter</div>
+          <div class="slots">
+            <span class="slot kids"><span class="t">18:15</span><span class="tag">Baby</span></span>
+            <span class="slot-note">Dos 2 aos 4 anos</span>
+          </div>
+        </div>
+        <div class="hor-row">
+          <div class="day">Qua</div>
+          <div class="slots">
+            <span class="slot kids"><span class="t">18:15</span><span class="tag">Kids</span></span>
+            <span class="slot-note">A partir de 4 anos</span>
+          </div>
+        </div>
+        <div class="hor-row">
+          <div class="day">Qui</div>
+          <div class="slots">
+            <span class="slot kids"><span class="t">18:15</span><span class="tag">Baby</span></span>
+            <span class="slot-note">Dos 2 aos 4 anos</span>
+          </div>
+        </div>
+      </div>
+      </div>
     </div>
   </div>
 </section>
